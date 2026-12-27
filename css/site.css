@@ -11,12 +11,12 @@
 }
 @media (prefers-color-scheme:dark){
   :root:not([data-theme="light"]){
-    --paper:#101214; --surface:#181B1E; --ink:#ECEDE8; --muted:#A5ACB3; --line:#2C3034; --soft:#1F2326;
+    --paper:#101214; --surface:#181B1E; --ink:#ECEDE8; --muted:#B8BEC4; --line:#2C3034; --soft:#1F2326;
     --accent:#FF9168; --accent-ink:#14171A; --focus:#8DB1FF; --ok:#6FD3A0; --warn:#F0C265; --info:#9DB8FF;
   }
 }
 :root[data-theme="dark"]{
-  --paper:#101214; --surface:#181B1E; --ink:#ECEDE8; --muted:#A5ACB3; --line:#2C3034; --soft:#1F2326;
+  --paper:#101214; --surface:#181B1E; --ink:#ECEDE8; --muted:#B8BEC4; --line:#2C3034; --soft:#1F2326;
   --accent:#FF9168; --accent-ink:#14171A; --focus:#8DB1FF; --ok:#6FD3A0; --warn:#F0C265; --info:#9DB8FF;
 }
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -312,4 +312,12 @@ td b{font-family:var(--display)}
 .wcard .org{font:500 .72rem/1.35 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--accent)}
 .wcard .role{font:500 .8rem/1.4 var(--mono);color:var(--muted);margin:.25rem 0 .9rem}
 .wcard h3{font-size:1.15rem;margin-bottom:.55rem}
-.wcard h3+p{color:var(--muted);font-size:.98rem;margin-bottom:.5rem}
+.wcard{display:flex;flex-direction:column}
+.wcard .desc{color:var(--muted);font-size:.98rem;margin-bottom:1rem}
+.wcard .stat{display:flex;align-items:baseline;gap:.6rem;margin:0 0 .7rem}
+.wcard .stat b{font:800 2rem/1 var(--display);letter-spacing:-.03em;color:var(--ok)}
+.wcard .stat{font:500 .8rem/1.3 var(--mono);color:var(--muted)}
+.wcard .wcap-h{margin-top:auto;padding-top:.85rem;border-top:1px solid var(--line);font:500 .72rem/1.3 var(--mono);letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
+.wcap{list-style:none;display:flex;flex-wrap:wrap;gap:.4rem;margin:.55rem 0 .5rem;padding:0}
+.wcap li{margin:0;font:500 .74rem/1.3 var(--mono);color:var(--muted);background:var(--soft);border:1px solid var(--line);border-radius:99px;padding:.3rem .65rem}
+.hero p.sub2{margin-top:-.2rem}
