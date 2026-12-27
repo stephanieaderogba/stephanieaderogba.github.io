@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>Encore Season case study</title>
+<meta name="claude:search" content="A case study of a mobile K-pop idol life-simulation game prototype, covering the product brief, a 43-response survey, six design decisions with trade-offs, milestone test results with their limits, screenshots, what went wrong and open decisions. Dark purple and pink header, phone-sized screenshots in a scrolling row, light and dark reading modes. Also called a game design and product management case study.">
+<meta name="description" content="Case study: an original K-pop idol life-sim for phones. Product rules, survey research, decisions, test results with caveats, and open questions.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="css/fonts.css">
+<link rel="stylesheet" href="css/site.css">
+<script>var t="dark";try{var s=localStorage.getItem("pf-theme");if(s==="light")t="light"}catch(e){}document.documentElement.setAttribute("data-theme",t)</script>
+</head>
+<body class="theme-encore">
+<a class="skip" href="#main">Skip to content</a>
+<header class="nav"><div class="wrap">
+<a class="brand" href="index.html">Stephanie <span>Aderogba</span></a>
+<nav class="mainnav" aria-label="Main"><ul>
+<li><a class="lnk" href="haot.html">HAOT</a></li>
+<li><a class="lnk" href="bloomphia.html">Bloomphia</a></li>
+<li><a class="lnk" href="encore.html" aria-current="page">Encore Season</a></li>
+<li><a class="lnk" href="index.html#how">How I work</a></li>
+<li><a class="lnk" href="index.html#about">About</a></li>
+<li><a class="lnk" href="index.html#contact">Contact</a></li>
+</ul></nav>
+<button class="tbtn" type="button" data-theme-toggle>Dark mode</button>
+</div></header>
+<main id="main">
+
+<div class="band band--encore"><div class="wrap">
+  <a class="crumb" href="index.html#work">← All case studies</a>
+  <div class="band-grid">
+    <div>
+      <h1>Encore <span>Season</span></h1>
+      <p class="blurb">An original K-pop idol life-sim for phones. I set the product direction and rules, ran the research and defined what "working" means. AI coding assistants wrote the code from my briefs.</p>
+      <dl class="meta">
+        <div><dt>Role</dt><dd>Product owner and creative director. I direct, I don't code.</dd></div>
+        <div><dt>Timeline</dt><dd>October to December 2026</dd></div>
+        <div><dt>Status</dt><dd>Playable prototype, paused on art direction</dd></div>
+        <div><dt>Built with</dt><dd>Godot 4, GDScript, AI coding assistants</dd></div>
+      </dl>
+    </div>
+    <div class="band-art phones">
+      <img src="img/encore-dorm.webp" width="202" height="360" alt="Encore Season dorm room screen" decoding="async">
+      <img src="img/encore-dialogue.webp" width="202" height="360" alt="Encore Season story dialogue screen with a character called Mina" decoding="async">
+      <img src="img/encore-profile.webp" width="202" height="360" alt="Encore Season profile screen with stat bars" decoding="async">
+    </div>
+  </div>
+</div></div>
+
+<div class="bar"><div class="wrap"><ul class="tiles">
+  <li><b>43</b><span>survey responses, 25 to 27 Oct 2026</span></li>
+  <li><b>3</b><span>milestones built and checked</span></li>
+  <li><b>10</b><span>acceptance tests set for milestone 2</span></li>
+  <li><b>6</b><span>design decisions written up below</span></li>
+</ul></div></div>
+
+<section class="s"><div class="wrap two">
+  <div class="lbl"><p class="eyebrow">The idea</p><h2>A trainee, a calendar and a lot of small choices</h2></div>
+  <div class="prose">
+    <p>Encore Season is a life sim set in a fictional K-pop training agency. You play a trainee. Each day has four time slots, and every action costs time or energy. You train, rest, choose outfits and make story choices on the way to a debut.</p>
+    <p>The characters, agency and world are all original. Fashion and life-sim games were references for the feel of the game and nothing more.</p>
+    <p>I'm the product owner, not the programmer. My job was to say what the game should do, what "done" looks like for each stage, and to review every build against that.</p>
+  </div>
+</div></section>
+
+<section class="s alt theme-encore"><div class="wrap two">
+  <div class="lbl"><p class="eyebrow">Research</p><h2>I asked 43 people what they wanted</h2></div>
+  <div>
+    <div class="sv">
+      <div>
+        <h3>How interested are you in playing this?</h3>
+        <div class="stack" role="img" aria-label="23 definitely interested, 19 possibly, 1 probably not"><i style="--v:23"></i><i style="--v:19"></i><i style="--v:1"></i></div>
+        <div class="lg"><span><b>23</b> definitely</span><span><b>19</b> possibly</span><span><b>1</b> probably not</span></div>
+      </div>
+      <div>
+        <h3>Features people picked (of 43)</h3>
+        <div class="m"><span class="k">Character customisation</span><span class="t"><i style="--v:36"></i></span><span class="v">36</span></div>
+        <div class="m"><span class="k">Idol training</span><span class="t"><i style="--v:34"></i></span><span class="v">34</span></div>
+      </div>
+      <div>
+        <h3>Platform and payment (of 43)</h3>
+        <div class="m"><span class="k">Prefer mobile, or mobile and desktop</span><span class="t"><i style="--v:37"></i></span><span class="v">37</span></div>
+        <div class="m"><span class="k">Prefer free to play with optional purchases</span><span class="t"><i style="--v:40"></i></span><span class="v">40</span></div>
+      </div>
+    </div>
+    <div class="callout"><h4>How far to trust this</h4>
+      <p>It is a small, self-selected sample collected over three days, so I treat it as direction and not proof. Before sending it out I wrote a privacy notice and a consent step. 21 people agreed to be contacted afterwards.</p></div>
+    <p>Customisation and training were the two most-picked features. Both are in the design already: the wardrobe and dance practice are built, and the player avatar creator is the next stage.</p>
+  </div>
+</div></section>
+
+<section class="s theme-encore"><div class="wrap">
+  <div class="s-head"><p class="eyebrow">Decisions</p><h2>Six calls I made, and what each one cost</h2></div>
+  <div class="dgrid">
+    <div class="dcard"><h3>Original characters and world only</h3><dl>
+      <dt>Decision</dt><dd>Every character, the agency and the story are invented. The trainee's stage name is LUNEA and the agency is the fictional Halcyon Entertainment.</dd>
+      <dt>Why</dt><dd>A game built on real idols or labels can't safely be published or sold.</dd>
+      <dt>Trade-off</dt><dd>I have to build the world's appeal from nothing.</dd></dl></div>
+    <div class="dcard"><h3>Design for a phone, test on a PC</h3><dl>
+      <dt>Decision</dt><dd>A 540 by 960 portrait layout with large touch targets, plus keyboard controls so I can test on Windows.</dd>
+      <dt>Why</dt><dd>Players are on phones, and the survey backs it: 37 of 43 preferred mobile, alone or with desktop.</dd>
+      <dt>Trade-off</dt><dd>Wide desktop windows look narrow. I raised this in review.</dd></dl></div>
+    <div class="dcard"><h3>Time and energy as the pacing system</h3><dl>
+      <dt>Decision</dt><dd>Four slots a day. The studio is closed at night. Training below 40 energy gives about half the gains. Mirror practice once a day. Sleep only from the evening.</dd>
+      <dt>Why</dt><dd>Limited choices make each choice matter without needing a money system.</dd>
+      <dt>Trade-off</dt><dd>The numbers still need balancing through real play.</dd></dl></div>
+    <div class="dcard"><h3>Stories live in plain text files</h3><dl>
+      <dt>Decision</dt><dd>Chapters are written as text files with a parser and a validator that checks them before they run.</dd>
+      <dt>Why</dt><dd>I can write and revise story without touching code, and mistakes show up as readable errors.</dd>
+      <dt>Trade-off</dt><dd>Fewer special effects per scene than hand-scripted scenes.</dd></dl></div>
+    <div class="dcard"><h3>Choices change the scene, they don't end it</h3><dl>
+      <dt>Decision</dt><dd>A poor choice leads somewhere different. It never dead-ends a chapter.</dd>
+      <dt>Why</dt><dd>A short phone session shouldn't finish on a wall.</dd>
+      <dt>Trade-off</dt><dd>More branches to write and keep consistent.</dd></dl></div>
+    <div class="dcard"><h3>Defer, don't delete</h3><dl>
+      <dt>Decision</dt><dd>I asked for all nine character body options to be evaluated, with a provisional limit of three body bases. The rest are logged as deferred.</dd>
+      <dt>Why</dt><dd>A technical limit today shouldn't shrink the product for good.</dd>
+      <dt>Trade-off</dt><dd>The backlog grows and needs regular review.</dd></dl></div>
+  </div>
+
+  <div class="callout" style="margin-top:2rem"><h4>The art decision: stop and audit instead of trying again</h4>
+    <p>The first three art passes didn't meet my bar. I called them too cartoonish and flat. Rather than ask for a fourth, I paused to audit what existed and wrote down what I needed: the same character looking consistent across outfits and expressions, original work only, a single clear licence, and no budget at the moment.</p>
+    <p>A human illustrator would give the best consistency and costs money. Free tools cost nothing but come with licence limits, especially for games that let players customise their avatar. I haven't chosen yet, and I would rather decide properly than keep polishing placeholder art.</p></div>
+</div></section>
+
+<section class="s alt theme-encore"><div class="wrap">
+  <div class="s-head"><p class="eyebrow">Milestones and checks</p><h2>What each stage added, and what the checks show</h2></div>
+  <div class="tw"><table>
+    <thead><tr><th scope="col">Milestone</th><th scope="col">What it added</th><th scope="col">Automated checks</th></tr></thead>
+    <tbody>
+      <tr><td><b>1</b></td><td>Main menu, dorm scene, profile with five stats (Vocal, Dance, Performance, Energy, Popularity), movement and navigation.</td><td class="num">100 of 100</td></tr>
+      <tr><td><b>2</b></td><td>Interactive dorm, hallway and studio. Wardrobe with four outfits. Training and rest actions with the daily time and energy rules. Ten acceptance tests that I specified.</td><td class="num">157 of 157</td></tr>
+      <tr><td><b>3, stage 1</b></td><td>Story engine with parser and validator, dialogue screen with choices, chapter card, save panel and the opening of Chapter 1.</td><td class="num">109 story checks<br>160 smoke checks</td></tr>
+    </tbody></table></div>
+  <div class="callout warn"><h4>What these numbers do and don't mean</h4>
+    <p>They are automated checks. AI tooling ran them on Godot 4.7.2 in a Linux environment, and milestones 1 and 2 also on 4.3. They show the rules behave as I specified. They are not playtests and they say nothing about whether the game is fun. It has not yet been tested on a phone or by other players.</p></div>
+  <p class="read">The saves also carry a version number, so older save files keep loading as the game changes. Autosave plus three manual slots are in place.</p>
+</div></section>
+
+<section class="s theme-encore"><div class="wrap">
+  <div class="s-head"><p class="eyebrow">Screens</p><h2>The prototype as it stands</h2>
+    <p>Placeholder art. The characters are code-drawn stand-ins, and I am changing the approach, not polishing these.</p></div>
+  <div class="railwrap"><div class="rail">
+    <figure class="shot"><img src="img/encore-dorm.webp" width="202" height="360" alt="Dorm room with a wardrobe, desk, mirror and pink rug" loading="lazy" decoding="async"><figcaption>Dorm. The wardrobe is one interaction point.</figcaption></figure>
+    <figure class="shot"><img src="img/encore-wardrobe.webp" width="202" height="360" alt="Wardrobe panel with four outfit choices" loading="lazy" decoding="async"><figcaption>Wardrobe. Outfits can change training results.</figcaption></figure>
+    <figure class="shot"><img src="img/encore-studio.webp" width="202" height="360" alt="Dance studio with mirrors and a dance floor" loading="lazy" decoding="async"><figcaption>Studio. Dance practice costs energy and raises Dance.</figcaption></figure>
+    <figure class="shot"><img src="img/encore-profile.webp" width="202" height="360" alt="Profile screen with five stat bars" loading="lazy" decoding="async"><figcaption>Profile. Five stats and the trainee's details.</figcaption></figure>
+    <figure class="shot"><img src="img/encore-dialogue.webp" width="202" height="360" alt="Story dialogue between the trainee and a friend called Mina" loading="lazy" decoding="async"><figcaption>Story. Dialogue with a friend, Mina.</figcaption></figure>
+    <figure class="shot"><img src="img/encore-choices.webp" width="202" height="360" alt="A story choice with three reply options" loading="lazy" decoding="async"><figcaption>Story. A choice with three replies.</figcaption></figure>
+  </div></div>
+</div></section>
+
+<section class="s alt theme-encore"><div class="wrap two">
+  <div class="lbl"><p class="eyebrow">What went wrong</p><h2>Four problems and what I changed</h2></div>
+  <ol class="steps">
+    <li><div><b>The first project file wouldn't import into Godot.</b> The cause was how the zip was packed. It was fixed in the next build, and I kept a separate import-ready package.</div></li>
+    <li><div><b>Saved games changed whole numbers into decimals.</b> A save and reload check caught it, and saves now convert values back before use.</div></li>
+    <li><div><b>Story events could fire before the screen finished fading in, and some were skipped.</b> Events now wait for the fade.</div></li>
+    <li><div><b>A workspace reset lost work in progress on the new visual direction.</b> Each milestone is now a zip file I can restore from.</div></li>
+  </ol>
+</div></section>
+
+<section class="s theme-encore"><div class="wrap two">
+  <div class="lbl"><p class="eyebrow">Open decisions</p><h2>What I'm deciding next</h2></div>
+  <div class="prose">
+    <h3>1. The art route</h3>
+    <p>Options I'm assessing: a human illustrator for one fully layered character as a trial, or free tools for a fixed cast, with a licence check before anything ships. Budget is zero for now, so the free route has to prove it can look consistent.</p>
+    <h3>2. The camera</h3>
+    <p>Whether to keep front-on rooms or move to a hybrid isometric view for the café and campus scenes. This needs deciding before stage 3.</p>
+    <h3>3. Whether to keep building on placeholder art</h3>
+    <p>Stage 2 is the avatar creator and a playable Chapter 1. It could go ahead on placeholder art while I settle the art route.</p>
+    <h3>4. Testing</h3>
+    <p>Run the game on my iPhone, then put it in front of players outside the project.</p>
+  </div>
+</div></section>
+
+<section class="s alt"><div class="wrap">
+  <div class="s-head"><p class="eyebrow">Supporting documents</p><h2>Available on request</h2>
+    <p>A product decision log, the survey record, development milestones, playtesting and iteration notes (one owner playtest so far), a statement of AI use and contributions, automated test summaries, the story and progression plan, and a draft product vision summary that I haven't signed off.</p></div>
+</div></section>
+
+<div class="wrap"><div class="nextcase">
+  <a href="bloomphia.html"><small>Previous</small>← Bloomphia</a>
+  <a href="index.html#contact"><small>Next</small>Contact →</a>
+</div></div>
+
+</main>
+<footer><div class="wrap">
+<p>© 2026 Stephanie Aderogba. Last updated 27 December 2026.</p>
+<p>All characters, brands and artwork shown belong to these projects.</p>
+</div></footer>
+<script src="js/config.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
