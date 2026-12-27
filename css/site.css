@@ -301,3 +301,7 @@ td b{font-family:var(--display)}
 .meta-note{display:block;margin-top:.3rem;font:400 .85rem/1.45 var(--display);opacity:.8}
 .elsewhere{margin:.9rem 0 .2rem;font-size:.92rem;color:var(--muted,inherit)}
 .elsewhere a{font-weight:600}
+.about-head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(20px,4vw,56px);align-items:center;margin-bottom:clamp(24px,4vw,44px)}
+.about-head .s-head{margin-bottom:0}
+.portrait{width:clamp(150px,18vw,210px);height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:22px;border:1px solid var(--line);background:var(--soft)}
+@media (max-width:640px){.about-head{grid-template-columns:minmax(0,1fr)}.about-head .portrait{order:-1;width:132px}}
