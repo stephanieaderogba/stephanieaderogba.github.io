@@ -3,13 +3,13 @@
 <head>
 <meta charset="utf-8">
 <title>Encore Season case study</title>
-<meta name="claude:search" content="A case study of a mobile K-pop idol life-simulation game prototype, covering the product brief, a 43-response survey, six design decisions with trade-offs, milestone test results with their limits, screenshots, what went wrong and open decisions. Dark purple and pink header, phone-sized screenshots in a scrolling row, light and dark reading modes. Also called a game design and product management case study.">
-<meta name="description" content="Case study: an original K-pop idol life-sim for phones. Product rules, survey research, decisions, test results with caveats, and open questions.">
+<meta name="claude:search" content="A case study of an original K-pop idol life-simulation game, rebuilt from a 2D prototype into a playable 3D prototype in Godot. Covers my product role and how AI-assisted development is directed and checked, a 43-response survey and its limits, six product decisions with trade-offs, what my own play changed, a worked example of the game economy, automated test results with their caveats, development captures, what went wrong, what is still unproven, the rights and provenance checks still open and the next steps. Dark purple and pink header, landscape development captures, phone-sized earlier screens in a scrolling row, light and dark reading modes. Also called a game design and product management case study.">
+<meta name="description" content="Case study: an original K-pop life-sim, rebuilt from 2D into a playable 3D prototype. My product role, the research, the economy, and what is still unproven.">
 <link rel="canonical" href="https://stephanieaderogba.github.io/encore.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Stephanie Aderogba">
 <meta property="og:title" content="Encore Season case study | Stephanie Aderogba">
-<meta property="og:description" content="Case study: an original K-pop idol life-sim for phones. Product rules, survey research, decisions, test results with caveats, and open questions.">
+<meta property="og:description" content="Case study: an original K-pop life-sim, rebuilt from 2D into a playable 3D prototype. My product role, the research, the economy, and what is still unproven.">
 <meta property="og:url" content="https://stephanieaderogba.github.io/encore.html">
 <meta property="og:image" content="https://stephanieaderogba.github.io/img/share-card.png">
 <meta property="og:image:width" content="1200">
@@ -40,42 +40,57 @@
 
 <div class="band band--encore"><div class="wrap">
   <a class="crumb" href="index.html#work">← All case studies</a>
-  <div class="band-grid">
+  <div class="band-grid wideart">
     <div>
       <h1>Encore <span>Season</span></h1>
-      <p class="blurb">An original K-pop idol life-sim for phones. I set the product direction and rules, ran the research and defined what "working" means. AI coding assistants wrote the code from my briefs.</p>
+      <p class="blurb">An original K-pop idol life-sim, now a playable 3D prototype for Windows. I set the product direction, ran the audience research and decide what "working" means. AI development tools write the code and build the 3D assets from my briefs.</p>
       <dl class="meta">
-        <div><dt>Role</dt><dd>Product owner and creative director, responsible for product strategy, requirements, prioritisation and quality assurance. The code is written by AI development tools under my direction.</dd></div>
+        <div class="meta-wide"><dt>Role</dt><dd>Product owner and creative director. I own product strategy, requirements, priorities, acceptance criteria, the game economy and quality assurance. AI tools write the code and build the 3D assets under my direction. I do not program the game.</dd></div>
         <div><dt>Timeline</dt><dd>October to December 2026</dd></div>
-        <div><dt>Status</dt><dd>Playable prototype, paused on art direction</dd></div>
-        <div><dt>Built with</dt><dd>Godot 4, GDScript, AI coding assistants</dd></div>
+        <div><dt>Built with</dt><dd>Godot 4, GDScript, Blender, AI development tools</dd></div>
+        <div class="meta-wide"><dt>Status</dt><dd>Playable 3D prototype, preparing for independent playtesting and commercial validation<span class="meta-note">Not released. No independent playtesting yet, and nothing has been tried on a phone.</span></dd></div>
       </dl>
     </div>
-    <div class="band-art phones">
-      <img src="img/encore-dorm.webp" width="202" height="360" alt="Encore Season dorm room screen" decoding="async">
-      <img src="img/encore-dialogue.webp" width="202" height="360" alt="Encore Season story dialogue screen with a character called Mina" decoding="async">
-      <img src="img/encore-profile.webp" width="202" height="360" alt="Encore Season profile screen with stat bars" decoding="async">
-    </div>
+    <figure class="band-fig">
+      <div class="band-art"><img src="img/encore-bedroom-close.webp" width="1280" height="720" alt="In-engine capture from the 3D prototype: the heroine in a mustard jumper and jeans, smiling at the camera in her bedroom, with a window, a keyboard, a desk and a bed behind her" decoding="async"></div>
+      <figcaption>In-engine capture from the 3D prototype, 30 December 2026. Staged for the picture: the band posters, neon sign and pinboard were taken out (plain panels hang where the posters were) and she is in plain clothes, so the playable game looks different. AI-assisted 3D work, made by script under my creative direction.</figcaption>
+    </figure>
   </div>
 </div></div>
 
 <div class="bar"><div class="wrap"><ul class="tiles">
   <li><b>43</b><span>survey responses, 25 to 27 Oct 2026</span></li>
-  <li><b>3</b><span>milestones built and checked</span></li>
-  <li><b>10</b><span>acceptance tests set for milestone 2</span></li>
-  <li><b>6</b><span>design decisions written up below</span></li>
+  <li><b>2D to 3D</b><span>direction change decided on 29 Dec 2026</span></li>
+  <li><b>17 of 18</b><span>automated test suites passed in the 30 Dec 2026 run (AI-run, not playtests)</span></li>
+  <li><b>6</b><span>product decisions explained below</span></li>
 </ul></div></div>
 
 <section class="s"><div class="wrap two">
-  <div class="lbl"><p class="eyebrow">The idea</p><h2>A trainee, a calendar and a lot of small choices</h2></div>
+  <div class="lbl"><p class="eyebrow">The idea</p><h2>A student, a café job and a concert on Saturday</h2></div>
   <div class="prose">
-    <p>Encore Season is a life sim set in a fictional K-pop training agency. You play a trainee. Each day has four time slots, and every action costs time or energy. You train, rest, choose outfits and make story choices on the way to a debut.</p>
-    <p>The characters, agency and world are all original. Fashion and life-sim games were references for the feel of the game and nothing more.</p>
-    <p>I'm the product owner, not the programmer. My job was to say what the game should do, what "done" looks like for each stage, and to review every build against that.</p>
+    <p>Encore Season is an original K-pop idol life-sim. The first playable chapter, "Before the Spotlight", follows a college student through her first week: lectures, a café job, friends, and a concert she can try to afford a ticket for, or watch on a livestream at the café.</p>
+    <p>The characters, places and story are all original. Fashion and life-sim games were references for the feel of the game and nothing more.</p>
+    <p>I'm the product owner, not the programmer. My job is to say what the game should do and what "done" looks like for each stage, and to review the results against that. The code, the 3D characters and places, and first drafts of the story come from AI development tools working from my briefs.</p>
   </div>
 </div></section>
 
-<section class="s alt theme-encore"><div class="wrap two">
+<section class="s alt theme-encore"><div class="wrap">
+  <div class="s-head"><p class="eyebrow">Who does what</p><h2>What I own, and what the AI tools do</h2></div>
+  <div class="tw pairs"><table>
+    <thead><tr><th scope="col">I own</th><th scope="col">AI tools do, and I review</th></tr></thead>
+    <tbody>
+      <tr><td>Product strategy and creative direction, including the look of the game.</td><td>Technical analysis and options. These are proposals until I confirm them.</td></tr>
+      <tr><td>Audience research: I designed and ran the survey and I interpret it.</td><td>Analysis of the survey workbook and a proposed grouping of its themes.</td></tr>
+      <tr><td>Requirements, feature priorities and acceptance criteria.</td><td>The code, debugging, and the 3D characters and places, built by script from my briefs.</td></tr>
+      <tr><td>Direction on the game economy and the player experience.</td><td>First drafts of the story and dialogue, written from my briefs.</td></tr>
+      <tr><td>Review of builds, development captures and test evidence.</td><td>Writing and running the automated tests, in isolated copies of the project.</td></tr>
+      <tr><td>What enters the game. New characters and rooms are built apart from the game and go in only when I approve the pictures. The heroine's approved look is fixed, and new looks are added beside it.</td><td>Build the candidates, show them to me as pictures, and change what I ask for.</td></tr>
+      <tr><td>Risk management and commercial readiness: rights and provenance records, test caveats, and the list of what must happen before the game is shared or sold.</td><td>Read-only audits that report what has and hasn't been verified.</td></tr>
+    </tbody></table></div>
+  <p class="read" style="margin-top:1rem">This follows the contribution record kept in the project. It says plainly that I did not write the code or build the assets, and that AI tools proposed options while I made the product decisions.</p>
+</div></section>
+
+<section class="s theme-encore"><div class="wrap two">
   <div class="lbl"><p class="eyebrow">Research</p><h2>I asked 43 people what they wanted</h2></div>
   <div>
     <div class="sv">
@@ -96,47 +111,95 @@
       </div>
     </div>
     <div class="callout"><h4>How far to trust this</h4>
-      <p>It is a small, self-selected sample collected over three days, so I treat it as direction and not proof. Before sending it out I wrote a privacy notice and a consent step. 21 people agreed to be contacted afterwards.</p></div>
-    <p>Customisation and training were the two most-picked features. Both are in the design already: the wardrobe and dance practice are built, and the player avatar creator is the next stage.</p>
+      <p>I shared the survey as a Google Forms QR code at K-pop concerts and fan events, from 25 to 27 October 2026. It is a small, self-selected sample of people who were already at fan events, so I treat it as direction and not proof. It does not establish commercial demand, market size, retention or willingness to pay. "Free to play with optional purchases" is a preference people stated, not evidence that they would spend money. Before sending it out I wrote a privacy notice and a consent step, and 21 people agreed to be contacted afterwards.</p></div>
+    <p>Customisation and idol training were the two most-picked features. The survey did not ask about the college-first premise, the café job or the concert that the prototype is now built around, so those choices are mine and not survey findings.</p>
   </div>
 </div></section>
 
-<section class="s theme-encore"><div class="wrap">
+<section class="s alt theme-encore"><div class="wrap">
   <div class="s-head"><p class="eyebrow">Decisions</p><h2>Six calls I made, and what each one cost</h2></div>
   <div class="dgrid">
     <div class="dcard"><h3>Original characters and world only</h3><dl>
-      <dt>Decision</dt><dd>Every character, the agency and the story are invented. The trainee's stage name is LUNEA and the agency is the fictional Halcyon Entertainment.</dd>
+      <dt>Decision</dt><dd>Every character, place and story is invented.</dd>
       <dt>Why</dt><dd>A game built on real idols or labels can't safely be published or sold.</dd>
-      <dt>Trade-off</dt><dd>I have to build the world's appeal from nothing.</dd></dl></div>
-    <div class="dcard"><h3>Design for a phone, test on a PC</h3><dl>
-      <dt>Decision</dt><dd>A 540 by 960 portrait layout with large touch targets, plus keyboard controls so I can test on Windows.</dd>
-      <dt>Why</dt><dd>Players are on phones, and the survey backs it: 37 of 43 preferred mobile, alone or with desktop.</dd>
-      <dt>Trade-off</dt><dd>Wide desktop windows look narrow. I raised this in review.</dd></dl></div>
-    <div class="dcard"><h3>Time and energy as the pacing system</h3><dl>
-      <dt>Decision</dt><dd>Four slots a day. The studio is closed at night. Training below 40 energy gives about half the gains. Mirror practice once a day. Sleep only from the evening.</dd>
-      <dt>Why</dt><dd>Limited choices make each choice matter without needing a money system.</dd>
-      <dt>Trade-off</dt><dd>The numbers still need balancing through real play.</dd></dl></div>
+      <dt>Trade-off</dt><dd>I have to build the world's appeal from nothing, and invented names and looks still need a trademark search and a comparison with existing characters.</dd></dl></div>
+    <div class="dcard"><h3>Mobile first, developed and tested on Windows</h3><dl>
+      <dt>Decision</dt><dd>Aim for phones, but build and test on Windows. Phone support is planned and not started.</dd>
+      <dt>Why</dt><dd>That is where I expect the audience to be. The survey points the same way (37 of 43), although my decision log does not credit the survey for the call.</dd>
+      <dt>Trade-off</dt><dd>Desktop results are not evidence of mobile suitability. There are no touch controls, nothing has run on a phone, and skin renders wrongly in the simpler graphics mode. My commercial tracker now proposes treating phones as work after a first Windows release, which sits uneasily with "mobile first". That is a proposal for me to settle, and I'm still deciding.</dd></dl></div>
+    <div class="dcard"><h3>Time, energy and money as the pacing system</h3><dl>
+      <dt>Decision</dt><dd>Actions cost minutes. A café shift costs 25 of 100 Energy and pays $18, and the concert ticket costs $95. The clock stops when it is time to leave for something she must attend.</dd>
+      <dt>Why</dt><dd>Limited time, energy and money make each choice matter.</dd>
+      <dt>Trade-off</dt><dd>The numbers still need balancing through real play. There is a worked example below.</dd></dl></div>
     <div class="dcard"><h3>Stories live in plain text files</h3><dl>
       <dt>Decision</dt><dd>Chapters are written as text files with a parser and a validator that checks them before they run.</dd>
       <dt>Why</dt><dd>I can write and revise story without touching code, and mistakes show up as readable errors.</dd>
       <dt>Trade-off</dt><dd>Fewer special effects per scene than hand-scripted scenes.</dd></dl></div>
     <div class="dcard"><h3>Choices change the scene, they don't end it</h3><dl>
       <dt>Decision</dt><dd>A poor choice leads somewhere different. It never dead-ends a chapter.</dd>
-      <dt>Why</dt><dd>A short phone session shouldn't finish on a wall.</dd>
+      <dt>Why</dt><dd>A short play session shouldn't finish on a wall.</dd>
       <dt>Trade-off</dt><dd>More branches to write and keep consistent.</dd></dl></div>
     <div class="dcard"><h3>Defer, don't delete</h3><dl>
-      <dt>Decision</dt><dd>I asked for all nine character body options to be evaluated, with a provisional limit of three body bases. The rest are logged as deferred.</dd>
-      <dt>Why</dt><dd>A technical limit today shouldn't shrink the product for good.</dd>
-      <dt>Trade-off</dt><dd>The backlog grows and needs regular review.</dd></dl></div>
+      <dt>Decision</dt><dd>The first student milestone left out the café, wages, purchases and the concert invitation, and its scope was held to 14 files.</dd>
+      <dt>Why</dt><dd>A small first milestone can be checked properly.</dd>
+      <dt>Trade-off</dt><dd>The backlog grows and needs regular review. Those deferred parts are now in the 3D build.</dd></dl></div>
   </div>
 
-  <div class="callout" style="margin-top:2rem"><h4>The art decision: stop and audit instead of trying again</h4>
-    <p>The first three art passes didn't meet my bar. I called them too cartoonish and flat. Rather than ask for a fourth, I paused to audit what existed and wrote down what I needed: the same character looking consistent across outfits and expressions, original work only, a single clear licence, and no budget at the moment.</p>
-    <p>A human illustrator would give the best consistency and costs money. Free tools cost nothing but come with licence limits, especially for games that let players customise their avatar. I haven't chosen yet, and I would rather decide properly than keep polishing placeholder art.</p></div>
+  <div class="callout" style="margin-top:2rem"><h4>The direction change: from flat art to a walkable 3D world</h4>
+    <p>The first three 2D art passes didn't meet my bar. I called them too cartoonish and flat. Rather than ask for a fourth, I paused to audit what existed and wrote down what I needed: the same character looking consistent across outfits and expressions, original work only, a clear licence, and no budget for now.</p>
+    <p>On 29 December 2026 I decided that stylised 3D is the direction, with a bedroom concept image as the benchmark for the look. That concept image was generated with AI, and it is not part of the game. My brief ruled out moving flat images around, so the game became a walkable 3D world. The characters and places are built in Blender by script, on a free CC0 human base model (MakeHuman) with CC0 animations (Quaternius), and run in Godot. I approved the heroine's look at version 7.</p>
+    <p>My feedback since then has been design direction, set out in the next section. Since the 3D direction was approved, new characters and looks have been added beside the heroine and never in her place, and nothing from the separate lab enters the game without my approval. The earlier 2D prototype is kept below as the record of how the project started.</p></div>
+</div></section>
+
+<section class="s theme-encore"><div class="wrap">
+  <div class="s-head"><p class="eyebrow">Playing it myself</p><h2>What my own play changed on 30 December</h2>
+    <p>I played the development build and the first demo build and wrote down what I saw. I'm one tester, and I'm also the product owner, so this is a feedback loop and not player testing. There is no recording. Whether each fix feels right is not yet confirmed.</p></div>
+  <div class="tw pairs saw"><table>
+    <thead><tr><th scope="col">What I saw</th><th scope="col">What changed the same day</th></tr></thead>
+    <tbody>
+      <tr><td>The phone's buzzing was annoying.</td><td>Fewer, softer buzzes, and a setting to turn them off.</td></tr>
+      <tr><td>The character walked through walls near the lift and outside.</td><td>The code now keeps people on the floor and out of walls, and a new test walks into walls and furniture.</td></tr>
+      <tr><td>Everybody walked like a robot, and a seated student looked like a zombie.</td><td>Looser arms, each person at their own pace, glances, breathing, and hands resting on tables.</td></tr>
+      <tr><td>The student commons should be a modern place to relax.</td><td>Rebuilt as a student lounge.</td></tr>
+      <tr><td>The concert: the first light sticks were too big, and the men and the crowd looked odd.</td><td>Smaller crescent light sticks, stage suits and crystal clothes, and a crowd of real characters.</td></tr>
+      <tr><td>Writing kept appearing while I walked through the lobby.</td><td>The keyboard help now shows once in a life, and names appear only where you stop.</td></tr>
+      <tr><td>I want food shops to restore energy, and a clothing store.</td><td>Planned and not built.</td></tr>
+    </tbody></table></div>
+  <p class="read" style="margin-top:.9rem">The automated tests can tell me that a rule behaves. Only people can tell me whether the game feels right, which is why I keep the two apart.</p>
 </div></section>
 
 <section class="s alt theme-encore"><div class="wrap">
+  <div class="s-head"><p class="eyebrow">Game economy</p><h2>A worked example: can she afford the ticket?</h2>
+    <p>This is how the full week works today. It is implemented logic, checked by automated tests, and no player has been observed using it.</p></div>
+  <div class="tw econ"><table>
+    <thead><tr><th scope="col">Item</th><th scope="col">In the build</th></tr></thead>
+    <tbody>
+      <tr><td><b>Starting money</b></td><td class="num">$40</td></tr>
+      <tr><td><b>A standard café shift</b></td><td>$18, once a day, costing 25 of 100 Energy. Tips of up to $5 a shift are possible.</td></tr>
+      <tr><td><b>Cheapest concert ticket</b></td><td class="num">$95</td></tr>
+      <tr><td><b>Three standard shifts, no tips, nothing else bought</b></td><td>$94. The shop's ticket button stays disabled, nothing is taken and no ticket is given.</td></tr>
+      <tr><td><b>Four standard shifts</b></td><td>$112, which leaves $17 after the ticket. The fourth is an extra Thursday shift, and it only counts if the player says yes when the manager asks.</td></tr>
+    </tbody></table></div>
+  <div class="prose">
+    <p>Three standard shifts leave her one dollar short, and the shop won't sell the ticket until she has the full $95. A tip of up to $5 closes the gap, and so does the extra Thursday shift if she accepts it. A player without a ticket can also watch the concert on a livestream at the café on Saturday evening, between 18:00 and 21:30, once, if she hasn't been to the concert. That is a scripted alternative route through the evening. Automated checks confirm when it appears and when it doesn't, and no player has been observed taking it.</p>
+    <p>A project note had said that three shifts were enough before tips. Checking the game's real numbers showed it was one dollar out. The note and its test have been corrected, and a new 44-check suite now tests the ticket purchase.</p>
+    <p>What I don't know is how real players will budget their week. The one-dollar gap might create a good tension or just feel unfair. No record says whether it was intended, so I'm treating the balance as open until people outside the project play it.</p>
+    <h3 style="margin-top:1.8rem">The short demo does this differently</h3>
+    <p>The demo skips Tuesday to Friday. It adds three shifts of pay for the player, buys the ticket for her on Friday night, and has her friend Mina cover any shortfall. She can't say no, and spending everything on Monday costs nothing, so the demo can't show whether the money choice works. I've approved a short Friday scene for a player who is short of money: accept Mina's help and owe it back, keep the money and sit the concert out, or watch the livestream. It is a written proposal and not yet built.</p>
+    <p>The full week has a gap of its own. A player with between $75 and $94 on Friday can take a $20 loan from Mina, and the game records it and never asks for it back. That is on my bug list.</p>
+  </div>
+</div></section>
+
+<section class="s theme-encore"><div class="wrap">
   <div class="s-head"><p class="eyebrow">Milestones and checks</p><h2>What each stage added, and what the checks show</h2></div>
+  <h3 style="margin-bottom:.6rem">3D prototype: the automated run of 30 December 2026</h3>
+  <div class="tw"><table>
+    <thead><tr><th scope="col">Check</th><th scope="col">Result</th><th scope="col">What it covers</th></tr></thead>
+    <tbody>
+      <tr><td><b>Automated suites</b></td><td class="num">17 of 18 passed<br>1,822 checks passed, 2 failed</td><td>Each suite ran on its own, in a separate copy of the project. They cover the everyday-life rules, the places, the café, saving, the story, the ticket purchase (44 checks) and more.</td></tr>
+      <tr><td><b>Interface style suite</b></td><td class="num">69 of 71</td><td>The one suite that failed. Its two failures are style rules written for the earlier 2D interface: every rounded corner must go through the shared corner setting (five hand-made corners), and no screen may hard-code a purple (thirteen places, several of them stage lights and lift walls, not interface). They are consistency checks, not faults in play. A fix is proposed and written down: give the 3D screens their own, equally strict rule set, with before-and-after screenshots to prove nothing changes on screen, and keep the old rules for the 2D screens. It isn't done yet, and the tests have not been weakened.</td></tr>
+    </tbody></table></div>
+  <h3 style="margin:1.6rem 0 .6rem">Earlier 2D prototype: milestones 1 to 3</h3>
   <div class="tw"><table>
     <thead><tr><th scope="col">Milestone</th><th scope="col">What it added</th><th scope="col">Automated checks</th></tr></thead>
     <tbody>
@@ -144,53 +207,87 @@
       <tr><td><b>2</b></td><td>Interactive dorm, hallway and studio. Wardrobe with four outfits. Training and rest actions with the daily time and energy rules. Ten acceptance tests that I specified.</td><td class="num">157 of 157</td></tr>
       <tr><td><b>3, stage 1</b></td><td>Story engine with parser and validator, dialogue screen with choices, chapter card, save panel and the opening of Chapter 1.</td><td class="num">109 story checks<br>160 smoke checks</td></tr>
     </tbody></table></div>
+  <p class="read" style="margin-top:.9rem">In this earlier version, saves carried a version number so older save files kept loading as the game changed.</p>
   <div class="callout warn"><h4>What these numbers do and don't mean</h4>
-    <p>They are automated checks. AI tooling ran them on Godot 4.7.2 in a Linux environment, and milestones 1 and 2 also on 4.3. They show the rules behave as I specified. They are not playtests and they say nothing about whether the game is fun. It has not yet been tested on a phone or by other players.</p></div>
-  <p class="read">The saves also carry a version number, so older save files keep loading as the game changes. Autosave plus three manual slots are in place.</p>
+    <p>They are automated checks, written and run by AI development tools. They are not independent player testing. The 30 December run used a PowerShell test runner on Windows 11 with Godot 4.7.2, and each suite ran in its own isolated copy of the project. It tested work in progress, so it describes that day's snapshot and not a release. An earlier run that day covered 14 suites, so I don't compare the two counts. The test runner now lists 21 suites. The three added since (two later on 30 December, one on 31 December) have no recorded result yet, so every figure here is still the 30 December run. The 2D milestone figures come from earlier runs on Linux (Godot 4.7.2, and milestones 1 and 2 also on 4.3). The checks show that the rules behave as I specified. They say nothing about whether the game is fun or clear to a new player.</p>
+    <p>Two private Windows demonstrations have been built: version 0.1.0, now frozen, and 0.2.0 with the new look. An automated player has finished check copies of both, from Monday through Saturday night. That shows they can be completed and not how long a person takes. Nobody else has been given either. The finished program has never been opened by double-click: the Windows protection on my own computer refuses unsigned programs, so the same game files were run through the Godot engine instead. It has not been opened on a second computer, and it has never run on a phone.</p></div>
 </div></section>
 
-<section class="s theme-encore"><div class="wrap">
-  <div class="s-head"><p class="eyebrow">Screens</p><h2>The prototype as it stands</h2>
-    <p>Placeholder art. The characters are code-drawn stand-ins, and I am changing the approach, not polishing these.</p></div>
+<section class="s alt theme-encore"><div class="wrap">
+  <div class="s-head"><p class="eyebrow">Screens</p><h2>From flat screens to a walkable world</h2>
+    <p>Two in-engine captures of the 3D prototype, staged for the picture as their captions say. They are separate from the AI-generated concept images that set the look. A capture shows how the game looks and not that it works, and concept art is not evidence of anything.</p></div>
+  <div class="shots2 one">
+    <figure><img src="img/encore-bedroom-wide.webp" width="1280" height="720" alt="The whole bedroom in the 3D prototype: a clothes rail, a dressing table with a lit mirror, a keyboard under the window, a desk and a bed, with the heroine standing on a round rug" loading="lazy" decoding="async"><figcaption>The whole bedroom, 30 December 2026, in-engine and staged in the same way as the close-up above: the posters, neon sign and pinboard were taken out for the picture, with plain panels in place of the posters. The furniture, clothes, props and wall photos are AI-assisted 3D work made by script, composed after an AI-generated bedroom concept image.</figcaption></figure>
+  </div>
+  <div class="callout" style="margin-top:1.6rem"><h4>How the art was made, and what is still being checked</h4>
+    <p>The 3D prototype is AI-assisted work made under my direction, and I describe it that way and not as hand-made. The human body base (MakeHuman and MPFB core assets) and the animations (Quaternius) are CC0. The heroine's look, clothes, hair and the places were built by scripts written by an AI tool, after concept images that I generated with OpenAI's image tools. Those concept images are not inside the game. The extra playable characters and city people added since use the same CC0 body, with hair, skin and clothes made by script from reference pictures whose origin I haven't recorded, and none of it has had a legal review. The pictures on this page were rendered by the game's own engine, with no retouching afterwards.</p>
+    <p>Rights and provenance checks are not finished. Still to do: record the account, plan and terms used for the concept images, compare the designs with existing characters and real idols, run a trademark search on the names, and check how game stores want AI use declared. Until then I don't call any image or asset legally cleared, and I don't call the art cleared for sale.</p></div>
+  <h3 style="margin:2rem 0 .8rem">Where it started: the 2D prototype</h3>
+  <p class="read" style="margin-bottom:1rem">Placeholder art. These screens are from the earlier 2D prototype, which I replaced rather than polished.</p>
   <div class="railwrap"><div class="rail">
-    <figure class="shot"><img src="img/encore-dorm.webp" width="202" height="360" alt="Dorm room with a wardrobe, desk, mirror and pink rug" loading="lazy" decoding="async"><figcaption>Dorm. The wardrobe is one interaction point.</figcaption></figure>
-    <figure class="shot"><img src="img/encore-wardrobe.webp" width="202" height="360" alt="Wardrobe panel with four outfit choices" loading="lazy" decoding="async"><figcaption>Wardrobe. Outfits can change training results.</figcaption></figure>
-    <figure class="shot"><img src="img/encore-studio.webp" width="202" height="360" alt="Dance studio with mirrors and a dance floor" loading="lazy" decoding="async"><figcaption>Studio. Dance practice costs energy and raises Dance.</figcaption></figure>
-    <figure class="shot"><img src="img/encore-profile.webp" width="202" height="360" alt="Profile screen with five stat bars" loading="lazy" decoding="async"><figcaption>Profile. Five stats and the trainee's details.</figcaption></figure>
-    <figure class="shot"><img src="img/encore-dialogue.webp" width="202" height="360" alt="Story dialogue between the trainee and a friend called Mina" loading="lazy" decoding="async"><figcaption>Story. Dialogue with a friend, Mina.</figcaption></figure>
-    <figure class="shot"><img src="img/encore-choices.webp" width="202" height="360" alt="A story choice with three reply options" loading="lazy" decoding="async"><figcaption>Story. A choice with three replies.</figcaption></figure>
+    <figure class="shot"><img src="img/encore-dorm.webp" width="202" height="360" alt="Earlier 2D prototype: dorm room with a wardrobe, desk, mirror and pink rug" loading="lazy" decoding="async"><figcaption>2D dorm. The wardrobe is one interaction point.</figcaption></figure>
+    <figure class="shot"><img src="img/encore-wardrobe.webp" width="202" height="360" alt="Earlier 2D prototype: wardrobe panel with four outfit choices" loading="lazy" decoding="async"><figcaption>2D wardrobe. Outfits can change training results.</figcaption></figure>
+    <figure class="shot"><img src="img/encore-studio.webp" width="202" height="360" alt="Earlier 2D prototype: dance studio with mirrors and a dance floor" loading="lazy" decoding="async"><figcaption>2D studio. Dance practice costs energy and raises Dance.</figcaption></figure>
+    <figure class="shot"><img src="img/encore-profile.webp" width="202" height="360" alt="Earlier 2D prototype: profile screen with five stat bars" loading="lazy" decoding="async"><figcaption>2D profile. Five stats and the trainee's details.</figcaption></figure>
+    <figure class="shot"><img src="img/encore-dialogue.webp" width="202" height="360" alt="Earlier 2D prototype: story dialogue between the trainee and a friend called Mina" loading="lazy" decoding="async"><figcaption>2D story. Dialogue with a friend, Mina.</figcaption></figure>
+    <figure class="shot"><img src="img/encore-choices.webp" width="202" height="360" alt="Earlier 2D prototype: a story choice with three reply options" loading="lazy" decoding="async"><figcaption>2D story. A choice with three replies.</figcaption></figure>
   </div></div>
 </div></section>
 
-<section class="s alt theme-encore"><div class="wrap two">
-  <div class="lbl"><p class="eyebrow">What went wrong</p><h2>Four problems and what I changed</h2></div>
+<section class="s theme-encore"><div class="wrap two">
+  <div class="lbl"><p class="eyebrow">What went wrong</p><h2>Eight problems and what I did</h2></div>
   <ol class="steps">
     <li><div><b>The first project file wouldn't import into Godot.</b> The cause was how the zip was packed. It was fixed in the next build, and I kept a separate import-ready package.</div></li>
     <li><div><b>Saved games changed whole numbers into decimals.</b> A save and reload check caught it, and saves now convert values back before use.</div></li>
     <li><div><b>Story events could fire before the screen finished fading in, and some were skipped.</b> Events now wait for the fade.</div></li>
     <li><div><b>A workspace reset lost work in progress on the new visual direction.</b> Each milestone is now a zip file I can restore from.</div></li>
+    <li><div><b>Interface style rules written for the 2D look failed against the 3D look.</b> They are the only two failed checks in the 30 December run. A fix is written down, with its own strict rules for the 3D screens, and isn't done yet. I haven't switched the checks off to get a clean score.</div></li>
+    <li><div><b>A project note said three shifts were enough for the ticket.</b> They aren't: three give $94 and the ticket is $95. Checking the game's real numbers caught it. The note and its test are corrected, and the exact sum is now tested.</div></li>
+    <li><div><b>The demo buys the ticket for the player.</b> Reading how the demo works showed that spending everything on Monday costs nothing and the player is never asked. I've approved the direction and it is written down, but it isn't built yet.</div></li>
+    <li><div><b>One build wrote into the other bedroom's files, and they had to be restored.</b> The two player bedrooms share code but keep separate files, with a rule that one may never write into the other. Each demo version now keeps its saved games in its own folder, so the frozen 0.1.0 can't open a save it doesn't understand. I also keep a second copy of the whole project, restored once and run as a test.</div></li>
   </ol>
 </div></section>
 
+<section class="s alt theme-encore"><div class="wrap two">
+  <div class="lbl"><p class="eyebrow">Where it stands</p><h2>What is not yet proven</h2></div>
+  <div>
+    <div class="callout warn"><h4>Honest limits today</h4>
+      <ul>
+        <li>No independent person has played the demo. An automated player has finished it, which shows it can be completed and says nothing about whether it is fun or clear. The only recorded sessions by a person are my own: the opening of the 2D build in November, and the 3D build and first demo on 30 December. Nobody has played the demo from start to finish.</li>
+        <li>My own start-to-finish play-through of the demo is still to do, and no person has timed it.</li>
+        <li>The finished Windows program has never been opened by double-click, and has not been opened on a second computer.</li>
+        <li>It is not ready for phones: there are no touch controls and it has never run on one.</li>
+        <li>The demo is a short path through the week: Monday, then Saturday night. The rest of the first week is not a finished story, and in the demo the ticket is bought for the player, so the money choice isn't tested there.</li>
+        <li>The development build has moved ahead of the demos: six more playable women and six more playable men, and new people in the city. None of that is in a demo, no person has played it, and the characters are built from reference pictures whose origin I haven't recorded.</li>
+        <li>The rights and provenance checks above are not finished.</li>
+        <li>It has not been released and is not for sale.</li>
+      </ul></div>
+  </div>
+</div></section>
+
 <section class="s theme-encore"><div class="wrap two">
-  <div class="lbl"><p class="eyebrow">Open decisions</p><h2>What I'm deciding next</h2></div>
+  <div class="lbl"><p class="eyebrow">Next steps</p><h2>What I'm doing next</h2></div>
   <div class="prose">
-    <h3>1. The art route</h3>
-    <p>Options I'm assessing: a human illustrator for one fully layered character as a trial, or free tools for a fixed cast, with a licence check before anything ships. Budget is zero for now, so the free route has to prove it can look consistent.</p>
-    <h3>2. The camera</h3>
-    <p>Whether to keep front-on rooms or move to a hybrid isometric view for the café and campus scenes. This needs deciding before stage 3.</p>
-    <h3>3. Whether to keep building on placeholder art</h3>
-    <p>Stage 2 is the avatar creator and a playable Chapter 1. It could go ahead on placeholder art while I settle the art route.</p>
-    <h3>4. Testing</h3>
-    <p>Run the game on my iPhone, then put it in front of players outside the project.</p>
+    <h3>1. Play it myself, start to finish</h3>
+    <p>Play the demo through with a clock running, time it, and list what to fix before anyone else sees it.</p>
+    <h3>2. A second Windows computer</h3>
+    <p>Check that the finished program opens on a computer without the Godot engine. It has to be a different computer because of the Windows protection on mine, and I won't ask testers to switch their protection off.</p>
+    <h3>3. Independent playtesting</h3>
+    <p>In order: me, then two or three trusted adults with someone watching, then eight to fifteen invited adults on their own computers. A player guide, a question list, a watching sheet and a draft agreement are written. The agreement needs a lawyer to read it before anybody signs, and nothing has been sent to anyone. I'll record real feedback and keep it apart from the automated checks.</p>
+    <h3>4. The ticket choice and the style rules</h3>
+    <p>Build the Friday scene so that money has a cost in the demo, and give the 3D screens their own style rules so the style suite can pass without being weakened.</p>
+    <h3>5. Rights, specialists and phones</h3>
+    <p>Finish the rights checks above. Before any public demo, a games or IP lawyer and a Korean culture reader should look at the work. Phones need touch controls, a lighter graphics mode and a test on a real phone.</p>
+    <div class="callout"><h4>The plan has four gates</h4>
+      <p>My commercial tracker splits the road into four gates: before private testing, before a public demo, before approaching publishers, and before a commercial release. Each step is marked done, in progress, to do, or waiting for a decision from me. Of the 14 steps before private testing, 8 are marked done. It gives no dates or hours on purpose, because nothing measured would support them.</p></div>
     <div class="callout"><h4>Proposed success measures</h4>
-      <p>These are the measures I plan to judge Encore Season by. They are proposals, not results: playtest feedback, usability, player engagement and whether players can complete the core gameplay loop. So far there has been one owner playtest plus automated checks, and neither is evidence of that.</p></div>
+      <p>These are the measures I plan to judge Encore Season by. They are proposals, not results: playtest feedback, usability, player engagement and whether players can complete the core gameplay loop. Commercial validation needs more than that: whether people come back and whether they would pay. The survey cannot answer those questions, and I haven't claimed that it does. So far there has been my own play plus automated checks, and neither is evidence of any of this.</p></div>
   </div>
 </div></section>
 
 <section class="s alt"><div class="wrap">
   <div class="s-head"><p class="eyebrow">Supporting documents</p><h2>Available on request</h2>
-    <p>A product decision log, the survey record, development milestones, playtesting and iteration notes (one owner playtest so far), a statement of AI use and contributions, automated test summaries, the story and progression plan, and a draft product vision summary that I haven't signed off.</p></div>
+    <p>A product decision log, the survey record, a four-gate commercial tracker, a commercial readiness report dated 30 December 2026, playtesting and iteration notes (two owner sessions recorded, none independent), a private playtest pack that has not been sent to anyone, a statement of AI use and contributions, automated test summaries, economy and balance notes, the story and progression plan, and a draft product vision summary that I haven't signed off.</p></div>
 </div></section>
 
 <div class="wrap"><div class="nextcase">
@@ -200,7 +297,7 @@
 
 </main>
 <footer><div class="wrap">
-<p>© 2026 Stephanie Aderogba. Last updated 27 December 2026.</p>
+<p>© 2026 Stephanie Aderogba. Last updated 31 December 2026.</p>
 <p>The characters, brands and artwork shown are work in progress from these projects. Some images are AI-assisted or made by AI tooling, and their usage rights are still being assessed. Please ask before reusing anything.</p>
 </div></footer>
 <script src="js/config.js"></script>
