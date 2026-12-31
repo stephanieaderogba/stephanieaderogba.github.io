@@ -323,3 +323,31 @@ td b{font-family:var(--display)}
 .hero p.sub2{margin-top:-.2rem}
 .hero .cta{gap:.55rem}
 .hero .cta .btn{padding-left:1.05rem;padding-right:1.05rem}
+
+/* Encore 3D captures (draft, 30 Dec 2026) */
+.band-grid.wideart{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+@media (max-width:860px){.band-grid.wideart{grid-template-columns:minmax(0,1fr)}}
+.band-fig{margin:0}
+.band-fig figcaption{font:500 .74rem/1.45 var(--mono);color:var(--b-muted);margin-top:.6rem;max-width:34rem}
+.shots2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:0}
+@media (max-width:700px){.shots2{grid-template-columns:minmax(0,1fr)}}
+.shots2.one{grid-template-columns:minmax(0,1fr);max-width:960px}
+.shots2 figure{margin:0}
+.shots2 img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:#24103F}
+.shots2 figcaption{font:500 .76rem/1.4 var(--mono);color:var(--muted);margin-top:.6rem}
+.pmedia .cap{margin:0;padding:.5rem .75rem;background:#24103F;color:#D9C9EC;font:500 .68rem/1.4 var(--mono)}
+.econ{margin:1.2rem 0}
+@media (max-width:640px){
+ .tw.pairs{overflow:visible}
+ .tw.pairs table{min-width:0}
+ .tw.pairs thead{display:none}
+ .tw.pairs tr,.tw.pairs td{display:block}
+ .tw.pairs tr{border-top:1px solid var(--line);padding:.4rem 0}
+ .tw.pairs tr:first-child{border-top:0}
+ .tw.pairs td{border-top:0;padding:.5rem 1.1rem}
+ .tw.pairs td::before{display:block;font:500 .66rem/1.3 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--muted);margin-bottom:.2rem}
+ .tw.pairs td:nth-child(1)::before{content:"I own"}
+ .tw.pairs td:nth-child(2)::before{content:"AI tools do, and I review"}
+ .tw.pairs.saw td:nth-child(1)::before{content:"What I saw"}
+ .tw.pairs.saw td:nth-child(2)::before{content:"What changed the same day"}
+}
