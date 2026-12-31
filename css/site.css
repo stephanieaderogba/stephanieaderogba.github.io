@@ -351,3 +351,12 @@ td b{font-family:var(--display)}
  .tw.pairs.saw td:nth-child(1)::before{content:"What I saw"}
  .tw.pairs.saw td:nth-child(2)::before{content:"What changed the same day"}
 }
+
+/* AI job application agent case study */
+.band--agent{--b-bg:#12263F;--b-ink:#F2F7FF;--b-accent:#8DB8FF;--b-line:rgba(255,255,255,.22);--b-muted:#C3D3EA}
+.theme-agent{--pc:#2F6FDE;--pc-soft:#E3ECFA}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .theme-agent{--pc-soft:#172338}}
+:root[data-theme="dark"] .theme-agent{--pc-soft:#172338}
+.band .kind{font:500 .75rem/1.3 var(--mono);letter-spacing:.09em;text-transform:uppercase;color:var(--b-muted);margin:0 0 .9rem}
+.pmedia.diagram{padding:1.2rem .8rem;display:flex;align-items:center}
+.band-art.diagram{padding:.4rem 0}
